@@ -143,6 +143,7 @@
     elements['context-trigger'].textContent = state.phase.trigger;
     renderCustomerFacts(state.facts);
     elements['strategy-sources'].innerHTML = state.strategies.map(strategy => `<li>${escapeHtml(strategy.source)}</li>`).join('');
+    document.dispatchEvent(new CustomEvent('callassist:state', { detail: state }));
   }
   function renderCustomerFacts(facts) {
     const labels = { parking: '停车条件', charging: '装桩条件', commute: '日常通勤', usage: '用车用途', energy: '能源方向', model: '候选车型', budget: '预算条件', consent: '体验意愿', time: '试驾时间' };
